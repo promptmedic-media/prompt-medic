@@ -1,40 +1,42 @@
 {
- "fortnite": {
-  "title": "Fortnite update: Horrors Worth Facing Together / Fortnite: Override Is Here!",
-  "url": "https://www.fortnite.com/news",
-  "date": "2026-10-26T02:00:27Z",
+ "apex": {
+  "title": "Apex Legends: Latest Update 11/25/2026",
+  "url": "https://store.steampowered.com/news/app/1172470/view/1850460852982409",
+  "date": "2026-11-25T18:02:15.000Z",
   "s": {
-   "headline": "Fortnitemares & Override: New Horrors, Sprites, FNAF Bosses",
+   "headline": "E-District Night Visibility Upgrades & Crypto Drone Buffs",
    "top_changes": [
-    "New Fortnitemares Islands and Safety in Numbers Quest",
-    "Override mode with Sonic, Tetris, Pac-Man inspired areas",
-    "Cursed cartridge corrupts BR with new weapons and bosses",
-    "Five Nights at Freddy's animatronic bosses at Pizza Parlor",
-    "New collectible Sprites with powers; Ranked with abilities off"
+    "E-District Night returns with major visibility improvements",
+    "Crypto drone deploy time reduced from 2.2s to 1.3s",
+    "Crypto drone drains battery only when piloted",
+    "Multiple bug fixes and new ban messaging added"
    ],
-   "buffs": [],
+   "buffs": [
+    "Crypto: Drone deploy time reduced from 2.2s to 1.3s",
+    "Crypto: Battery drains only when piloted"
+   ],
    "nerfs": [],
-   "meta_impact": "New bosses and mechanics from FNAF and cursed cartridge add horror elements to Battle Royale fights. Sprites introduce collectible powers outside Ranked, shifting strategy toward extraction and leveling. Overrides and themed areas expand exploration and rule-breaking gameplay.",
+   "meta_impact": "E-District Night's reduced fog and brighter lighting improve visibility and fairness in fights. Crypto's faster drone access boosts his reconnaissance role without constant battery cost. Meta shifts toward more consistent map play and stronger intel legends.",
    "breakdown": [
     {
-     "name": "Fortnitemares Islands",
-     "change": "Spine-chilling collection with twists; face fear with friends for quest"
+     "name": "E-District Night",
+     "change": "Increased base exposure and ambient brightness"
     },
     {
-     "name": "Override Mode",
-     "change": "Activate overrides to switch rules; areas inspired by Sonic, Tetris, Pac-Man"
+     "name": "E-District Night",
+     "change": "Rebalanced color correction for neutral render"
     },
     {
-     "name": "Cursed Cartridge",
-     "change": "Spreads corruption in BR; adds powerful weapons, mechanics, bosses"
+     "name": "E-District Night",
+     "change": "Fog density down 20%, brightness down 40%, draw distance doubled"
     },
     {
-     "name": "FNAF Animatronics",
-     "change": "Bosses lurk at Freddy Fazbear's Pizza Parlor; defeat to possess suit"
+     "name": "Crypto",
+     "change": "Drone deploy time reduced from 2.2s to 1.3s"
     },
     {
-     "name": "Sprites",
-     "change": "New collectibles with extractable powers; level up collection; Ranked disabled"
+     "name": "Crypto",
+     "change": "Battery drains only when piloted"
     }
    ]
   }
@@ -46,52 +48,51 @@
   "s": {
    "headline": "Patch 13.10: Replay bookmarks, Sentinel cooldowns, Gauntlet updates",
    "top_changes": [
-    "Added personal replay bookmarking feature",
-    "Reduced Cypher/Killjoy/Vyse destroy cooldowns to 45s",
-    "Updated damage and healing assist rules",
+    "Added personal replay bookmarking on PC and Console",
+    "Sentinel ability cooldowns after destroy reduced to 45s",
+    "Updated damage and healing assist rules for better trading rewards",
     "Gauntlet: Glitched adds new abilities, glitches, and balance tweaks",
-    "Multiple agent and map bug fixes"
+    "Sage Healing Orb targeting accuracy improved"
    ],
    "buffs": [
-    "Cypher Spycam: destroy cooldown 60s to 45s",
-    "Killjoy Turret: destroy cooldown 60s to 45s",
-    "Vyse Arc Rose: destroy cooldown 60s to 45s",
-    "Sage Healing Orb: improved ally targeting accuracy",
-    "Gauntlet Hush Flow: additional charges",
-    "Gauntlet Prowler Chonky Cat: health increased"
+    "Cypher Spycam: cooldown after destroy 60s to 45s",
+    "Killjoy Turret: cooldown after destroy 60s to 45s",
+    "Vyse Arc Rose: cooldown after destroy 60s to 45s",
+    "Sage Healing Orb: increased ally targeting accuracy",
+    "Gauntlet Prowler Chonky Cat: health increased at levels 2-3",
+    "Gauntlet Blast Pack: armed damage increased at levels 2-3"
    ],
    "nerfs": [
     "Cypher Spycam: reclaim cooldown 15s to 20s",
-    "Gauntlet Blaze Quickburn: recharge cooldowns increased",
-    "Gauntlet Boom Bot Overclocked: speed and duration reduced",
-    "Gauntlet Contingency Redundancy: added recharge, fewer charges",
-    "Gauntlet Headhunter: added recharge, less ammo"
+    "Gauntlet Boom Bot: movement speed and duration reduced at level 2-3",
+    "Gauntlet Contingency: added recharges and reduced charges",
+    "Gauntlet Headhunter: added recharge and reduced ammo at level 3"
    ],
-   "meta_impact": "Sentinel cooldown reductions encourage more utility placement and resets while rewarding destruction. Assist changes promote trading and reward impactful healing. Gauntlet balance aims to diversify viable upgrades in the mode.",
+   "meta_impact": "Sentinel setups become more recoverable after destruction, shifting early-round utility fights. Assist changes reward damage trades and timely heals more clearly. Gauntlet mode gains variety with new glitches and tuned upgrades for competitive draft picks.",
    "breakdown": [
     {
      "name": "Replay Bookmarking",
-     "change": "Personal bookmarks for key moments in replays"
+     "change": "Personal bookmarks added for key moments in replays"
     },
     {
      "name": "Cypher Spycam",
-     "change": "Destroy cooldown reduced to 45s, reclaim to 20s"
+     "change": "Destroy cooldown 60s to 45s, reclaim 15s to 20s"
     },
     {
      "name": "Killjoy Turret",
-     "change": "Destroy cooldown reduced to 45s"
+     "change": "Destroy cooldown reduced from 60s to 45s"
     },
     {
      "name": "Vyse Arc Rose",
-     "change": "Destroy cooldown reduced to 45s"
+     "change": "Destroy cooldown reduced from 60s to 45s"
     },
     {
      "name": "Sage Healing Orb",
-     "change": "Better targeting accuracy and visible crosshair"
+     "change": "Improved ally targeting accuracy and crosshair"
     },
     {
      "name": "Damage Assists",
-     "change": "Now awarded for >10 damage in 3s window"
+     "change": "Now awarded for >10 damage in 3s before kill"
     },
     {
      "name": "Healing Assists",
@@ -99,15 +100,99 @@
     },
     {
      "name": "Gauntlet: Glitched",
-     "change": "Queue up to 5 players, new abilities and glitches"
+     "change": "Up to 5-player queues with randomized pairings"
     },
     {
-     "name": "Gauntlet Hush Suspension",
-     "change": "New ultimate: steerable levitate projectile"
+     "name": "Gauntlet Hush",
+     "change": "New abilities and glitches added to draft pool"
     },
     {
      "name": "Gauntlet Blaze Quickburn",
-     "change": "Recharge cooldowns increased at levels 2-3"
+     "change": "Removed wall length reduction, increased recharges"
+    },
+    {
+     "name": "Gauntlet Boom Bot Overclocked",
+     "change": "Reduced speed and duration at levels 2-3"
+    },
+    {
+     "name": "Gauntlet Prowler Chonky Cat",
+     "change": "Health increased at levels 2-3"
+    },
+    {
+     "name": "Gauntlet Slow Orb",
+     "change": "Increased slow amount at levels 2-3"
+    }
+   ]
+  }
+ },
+ "rivals": {
+  "title": "Marvel Rivals Version 20261126 Patch Notes",
+  "url": "https://store.steampowered.com/news/app/2767030/view/1850460852984843",
+  "date": "2026-11-26T10:14:05.000Z",
+  "s": {
+   "headline": "New Incursion Point Map & Rivals' Day Events",
+   "top_changes": [
+    "New 18v18 Incursion Point map added",
+    "Multiple new cosmetic bundles and chromas",
+    "Rivals' Day 2026 anniversary events launched",
+    "Ghostworks Arcade mini-games open",
+    "Several hero and map bug fixes applied"
+   ],
+   "buffs": [],
+   "nerfs": [],
+   "meta_impact": "Large-scale 18v18 mode on new map emphasizes team annihilation tactics. Bug fixes improve fairness for affected heroes and abilities. Content focus shifts play toward events and cosmetics over balance shifts.",
+   "breakdown": [
+    {
+     "name": "Incursion Point",
+     "change": "New 18v18 Chrono Annihilation map"
+    },
+    {
+     "name": "Lady Loki",
+     "change": "Envious Emerald Bundle added"
+    },
+    {
+     "name": "Scarlet Witch",
+     "change": "Virtual Insanity Bundle added"
+    },
+    {
+     "name": "Moon Knight",
+     "change": "Moonjack Hacker Bundle added"
+    },
+    {
+     "name": "Groot",
+     "change": "Fixed Overeager Flora bug on barriers"
+    },
+    {
+     "name": "Moon Knight",
+     "change": "Fixed Talons of Khonshu vs energy barriers"
+    },
+    {
+     "name": "Loki",
+     "change": "Fixed Villain's Illusion ultimate charge"
+    },
+    {
+     "name": "Museum of Contemplation",
+     "change": "Fixed displacement/revival positioning"
+    },
+    {
+     "name": "God Quarry",
+     "change": "Fixed displacement/revival positioning"
+    },
+    {
+     "name": "Hydra Charteris Base",
+     "change": "Fixed displacement/revival positioning"
+    },
+    {
+     "name": "PS5",
+     "change": "Fixed Spray inspection right stick issue"
+    },
+    {
+     "name": "Winter Soldier",
+     "change": "Fixed Starlit Gunslinger hit SFX"
+    },
+    {
+     "name": "Wolverine",
+     "change": "Fixed X Deaths accessory and VFX issues"
     }
    ]
   }
@@ -117,35 +202,37 @@
   "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
   "date": "2026-11-17T19:00:00.000Z",
   "s": {
-   "headline": "Patch 26.23: Pro-prison buffs, ARAM Mayhem & Arena tweaks",
+   "headline": "Patch 26.23: Ezreal/Azir buffs, Mayhem & Arena tweaks",
    "top_changes": [
-    "Buffs to Annie, Azir, Bard, Ezreal, Galio, Gnar, K'Sante, Mel, Vi",
-    "Nerfs to LeBlanc, Master Yi, Syndra Q ratios and cooldowns",
-    "Voltaic Cyclosword trigger damage reduced",
-    "ARAM Mayhem: New headliners, tank augments, turret plating added",
-    "Arena balance changes to multiple champions and items"
+    "Buffs to pro staples Ezreal, Azir, Gnar, K'Sante for solo queue",
+    "Annie, Bard, Galio, Mel, Vi power increases",
+    "LeBlanc, Master Yi, Syndra nerfs",
+    "Mayhem: New headliners, tank augments, turret plating",
+    "Arena champion and item balance changes"
    ],
    "buffs": [
-    "Annie: Tibbers health, aura damage and AD increased with new HP ratio",
-    "Azir: Attack range up to 550, W on-hit ratio to 67%",
+    "Annie: Tibbers health, aura, and AD increased",
+    "Azir: Attack range to 550, W on-hit ratio to 67%",
     "Bard: Q damage and AP ratio increased",
     "Ezreal: W and R bonus AD/AP ratios buffed",
     "Galio: W shield % max HP increased",
-    "Gnar: Q AD ratios increased for mini and mega forms",
-    "K'Sante: W mana cost flat, base damage up, charge scaling adjusted",
-    "Mel: Q damage and ratios up, W shield and retaliation buffed"
+    "Gnar: Q AD ratios increased for mini/mega",
+    "K'Sante: W mana flat, base damage up",
+    "Mel: Q and W damage and shield increased"
    ],
    "nerfs": [
     "LeBlanc: Q AP ratio reduced to 35%",
-    "Master Yi: Q AD ratio and max single target damage reduced",
-    "Syndra: E mana cost to 60, cooldown increased early",
-    "Voltaic Cyclosword: Firmament bonus damage lowered to 8%/6%"
+    "Master Yi: Q AD ratio and max single target reduced",
+    "Syndra: E mana cost and early cooldown increased",
+    "Voltaic Cyclosword: Firmament bonus damage lowered",
+    "ARAM: Ekko tenacity, Yasuo AS, multiple damage taken tweaks",
+    "Arena: Braum stun, Cho'Gath stacks, Vayne %HP reduced"
    ],
-   "meta_impact": "Buffs target pro staples like Azir, Ezreal and Gnar to improve solo queue viability while curbing LeBlanc and Master Yi dominance. ARAM Mayhem gains tank tools and turret defenses to slow games. Arena shifts favor alternative builds like AP Bel'Veth and Tristana.",
+   "meta_impact": "Buffs target underperformers in solo queue while curbing pro dominance, encouraging diverse builds like AP bruiser Galio. Mayhem gains tank tools and turret durability for longer fights. Arena shifts favor AP options and reduce some sustain/damage spikes.",
    "breakdown": [
     {
      "name": "Annie",
-     "change": "Tibbers gains HP scaling and aura/AD buffs"
+     "change": "Tibbers health now scales with bonus HP, aura/AD damage up"
     },
     {
      "name": "Azir",
@@ -153,147 +240,115 @@
     },
     {
      "name": "Bard",
-     "change": "Q base damage and AP ratio increased"
+     "change": "Q damage and AP ratio increased across ranks"
     },
     {
      "name": "Ezreal",
-     "change": "W and R AD/AP ratios buffed"
+     "change": "W and R bonus AD and AP ratios increased"
     },
     {
      "name": "Galio",
-     "change": "W shield % max HP increased across ranks"
+     "change": "W shield % max HP raised to 8/11/14/17/20%"
     },
     {
      "name": "Gnar",
-     "change": "Q AD ratios up for both forms"
+     "change": "Q AD ratios +10% for mini and mega forms"
     },
     {
      "name": "K'Sante",
-     "change": "W mana flat, damage up, charge scaling tweaked"
+     "change": "W flat mana cost, higher base damage"
     },
     {
      "name": "LeBlanc",
-     "change": "Q AP ratio down to 35%"
+     "change": "Q AP ratio dropped from 40% to 35%"
     },
     {
      "name": "Master Yi",
-     "change": "Q AD ratios reduced, crit impact lowered"
+     "change": "Q AD ratio and max single-target damage reduced"
     },
     {
      "name": "Syndra",
-     "change": "E mana to 60, early cooldown increased"
-    },
-    {
-     "name": "Vi",
-     "change": "E damage increased"
+     "change": "E mana cost +10, early cooldown increased"
     },
     {
      "name": "Voltaic Cyclosword",
-     "change": "Trigger damage reduced"
+     "change": "Firmament current HP damage reduced"
     },
     {
-     "name": "ARAM Mayhem",
-     "change": "New headliners, tank augments, turret plating"
+     "name": "Mayhem Turrets",
+     "change": "Added 120 armor/MR and plating with Bulwark"
     },
     {
-     "name": "Arena",
-     "change": "Multiple champ and item adjustments"
+     "name": "Mayhem Augments",
+     "change": "New tank options: Fortified, Mystic Guard, Slime Time, Steadfaster"
+    },
+    {
+     "name": "Arena Annie",
+     "change": "Tibbers aura base damage adjusted to match SR"
+    },
+    {
+     "name": "Arena Azir",
+     "change": "W bonus AD ratio set to 30%"
     }
    ]
   }
  },
- "rivals": {
-  "title": "Marvel Rivals Version 20261119 Patch Notes",
-  "url": "https://store.steampowered.com/news/app/2767030/view/1849827110427665",
-  "date": "2026-11-19T09:20:25.000Z",
+ "fortnite": {
+  "title": "Fortnite update: Chapter End Event on Saturday, 12/5 / Devil Fruits Across the Island",
+  "url": "https://www.fortnite.com/news",
+  "date": "2026-11-29T14:00:02Z",
   "s": {
-   "headline": "Marvel Rivals Patch: Anniversary Events & Bug Fixes",
+   "headline": "Fortnite Chapter 7 Ends with One Piece Event & Devil Fruits",
    "top_changes": [
-    "New cosmetics for White Fox, Jeff, Rocket Raccoon",
-    "Anniversary Check-In Event with up to 1,900 free Units",
-    "Pop & Win returns with optional Emoji mechanic",
-    "Nightcrawler auto-accept teleport setting added",
-    "Multiple hero and UI bug fixes deployed"
+    "Chapter End Event starts 12/5 at 2PM ET with Golden Captain's Outfits reward",
+    "Devil Fruits added: Gum-Gum Fruit for Luffy stretch skills, Flame-Flame Fruit for Ace",
+    "Unvaulted items: Arc-Lightning Gun, Slapperoni Pizza, Seven Sliders",
+    "TWINDRILL DIVA Music Pass adds Kasane Teto Outfit and rewards",
+    "New Outfits: Monkey D. Luffy, Nami, Usopp"
    ],
    "buffs": [],
    "nerfs": [],
-   "meta_impact": "No hero balance changes means competitive meta stays the same. Focus shifts to cosmetics and events. Players gain free rewards without gameplay shifts.",
+   "meta_impact": "New Devil Fruits introduce mobility and damage options across the map while avoiding water. Unvaulted weapons and food items expand loadout variety during the final chapter days. The event and crossovers shift focus to limited-time abilities and cosmetics.",
    "breakdown": [
     {
-     "name": "White Fox",
-     "change": "New Jade Majesty chroma and Ultimate VFX added"
+     "name": "Chapter End Event",
+     "change": "Epic conclusion of Battle Royale Chapter 7 at 2:00 PM ET on 12/5"
     },
     {
-     "name": "Jeff the Land Shark",
-     "change": "New Noob Nibbler chroma and Ultimate VFX added"
+     "name": "Gum-Gum Fruit",
+     "change": "Eat to stretch skills as Luffy"
     },
     {
-     "name": "Rocket Raccoon",
-     "change": "New Retro Rocketeer chroma and Ultimate VFX added"
+     "name": "Flame-Flame Fruit",
+     "change": "Eat to come in hot as Ace, avoid water"
     },
     {
-     "name": "Nightcrawler",
-     "change": "Added auto-accept setting for Tandem Teleport invites"
+     "name": "Arc-Lightning Gun",
+     "change": "Unvaulted for Captain's Day"
     },
     {
-     "name": "Black Cat",
-     "change": "Fixed Turn of Fortune failing to steal Fortune"
+     "name": "Slapperoni Pizza",
+     "change": "Unvaulted for Captain's Day"
     },
     {
-     "name": "Mantis",
-     "change": "Fixed Life Energy Blast granting orbs on barriers/summons"
+     "name": "Seven Sliders",
+     "change": "Unvaulted for Captain's Day"
     },
     {
-     "name": "Mantis",
-     "change": "Fixed missing Ultimate VFX sound on Chronal Harmony"
+     "name": "TWINDRILL DIVA Music Pass",
+     "change": "Adds Kasane Teto Outfit, Back Bling, Emote and rewards"
     },
     {
-     "name": "Battle Pass",
-     "change": "Fixed missing settlement screen sound effect"
+     "name": "Monkey D. Luffy Outfit",
+     "change": "New Straw Hats Outfit added"
     },
     {
-     "name": "Times Square",
-     "change": "Fixed Competitive Rank Score not updating in real time"
+     "name": "Nami Outfit",
+     "change": "New Straw Hats Outfit added"
     },
     {
-     "name": "Psylocke",
-     "change": "Fixed costume clipping issue under specific conditions"
-    },
-    {
-     "name": "The Thing",
-     "change": "Fixed abnormal material color on limbs for some costumes"
-    },
-    {
-     "name": "Emma Frost",
-     "change": "Fixed Diamond Form sleeve visuals and emote clipping"
-    }
-   ]
-  }
- },
- "apex": {
-  "title": "Apex Legends: Latest Update 11/16/2026",
-  "url": "https://store.steampowered.com/news/app/1172470/view/1849827110426441",
-  "date": "2026-11-18T23:57:13.000Z",
-  "s": {
-   "headline": "Apex Legends Fixes Upgrade Tree Issues for Alter, Seer, Wattson",
-   "top_changes": [
-    "Resolved misplaced upgrades for Alter, Seer, and Wattson"
-   ],
-   "buffs": [],
-   "nerfs": [],
-   "meta_impact": "This bug fix resolves an issue with Alter, Seer, and Wattson upgrades. Players will now see correct placements in upgrade trees.",
-   "breakdown": [
-    {
-     "name": "Alter",
-     "change": "Upgrades no longer misplaced in upgrade tree"
-    },
-    {
-     "name": "Seer",
-     "change": "Upgrades no longer misplaced in upgrade tree"
-    },
-    {
-     "name": "Wattson",
-     "change": "Upgrades no longer misplaced in upgrade tree"
+     "name": "Usopp Outfit",
+     "change": "New Straw Hats Outfit added"
     }
    ]
   }

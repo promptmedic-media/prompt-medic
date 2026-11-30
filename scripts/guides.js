@@ -110,4 +110,71 @@ unvalidated input, SQL or HTML injection, and unmetered paid API calls.
 Output: a list ranked by severity, each with file, line, why it matters,
 and a one-line fix. If you are unsure, say so instead of guessing.</code></pre>
 <div class="card" style="margin:2rem 0"><h2>Get a quick roast first</h2><p>Run <code>/roast</code> with a public GitHub URL in the free Prompt Medic Discord. It reads your README, file tree and key files and returns a score out of 10, the top security issues, bugs and quick wins. AI reviews can miss things or be wrong, so treat it as a first pass, not a pentest. 1 free roast a day.</p><p><a class="btn btn-p" href="${D}" rel="noopener">Add to Discord</a></p></div>` },
+{ slug: 'lovable-app-security-checklist', title: 'Lovable App Security Checklist: 10 Checks Before You Publish',
+  desc: 'Built your app with Lovable (or Bolt)? Check these 10 things before you share the link: Supabase RLS, exposed keys, edge function auth, storage buckets, admin routes and more.',
+  faq: [['Are Lovable apps secure by default?', 'Not always. Lovable generates a working React frontend on Supabase, but whether your data is safe depends on row-level security policies, which keys you expose and how your edge functions check the user. Review those before you publish.'],
+        ['Is it OK that my Supabase anon key is in the frontend?', 'Yes, the anon (publishable) key is meant to be public, but only if row-level security is on for every table with policies that limit each user to their own rows. The service_role key must never be in the frontend.'],
+        ['How do I test my Lovable app for data leaks?', 'Log out (or open a private window), then try to read or change data through the app and through the Supabase REST endpoint with only the anon key. Then log in as a second test user and try to open the first user\'s records by changing IDs in the URL.']],
+  body: `<p>Lovable gets you from idea to a live app in an afternoon. The part it can't decide for you is who is allowed to see which data. Most leaks in AI-built apps come from the same handful of gaps. Run through these before you post the link. Most of them also apply to Bolt, v0 and Cursor apps on Supabase.</p>
+<h2>Database (Supabase)</h2><ol>
+<li><strong>RLS is ON for every table.</strong> In Supabase, open Table Editor and check each table. A table with RLS off can be read and changed by anyone who has your anon key, and that key is in your frontend.</li>
+<li><strong>Policies limit users to their own rows.</strong> RLS on with a policy of <code>true</code> is the same as no RLS. Use checks like <code>auth.uid() = user_id</code> for select, insert, update and delete.</li>
+<li><strong>The service_role key is never in the frontend.</strong> Search your project for <code>service_role</code> and any key starting with <code>eyJ</code> or <code>sb_secret_</code>. If one was ever shipped, rotate it.</li>
+<li><strong>Storage buckets are not public by accident.</strong> Avatars can be public. Invoices, uploads and IDs should be private with policies.</li>
+</ol>
+<h2>Server code and keys</h2><ol start="5">
+<li><strong>Paid API keys live in edge functions or secrets, not the client.</strong> An OpenAI or Stripe secret key in React code is public.</li>
+<li><strong>Edge functions check who is calling.</strong> Verify the user's JWT and that they own the record, not just that a request arrived.</li>
+<li><strong>Anything that costs money is rate-limited.</strong> An unlimited AI endpoint is an open tab on your card.</li>
+</ol>
+<h2>App logic</h2><ol start="8">
+<li><strong>Admin pages are protected on the server.</strong> Hiding the button isn't access control. Back admin actions with a role check in a policy or function.</li>
+<li><strong>Changing an ID in the URL shows nothing.</strong> Log in as a second test user and try <code>/orders/123</code> from the first user.</li>
+<li><strong>Payments are confirmed on the server.</strong> Unlock paid features from a Stripe webhook, never from a "success" page redirect.</li>
+</ol>
+<h2>A prompt to paste into Lovable</h2>
+<pre><code>Do a security review only. Do not change any code yet.
+List every Supabase table and whether RLS is enabled, and show its policies.
+Flag any table without RLS, any policy that allows all rows, any secret key
+used in frontend code, any edge function that doesn't verify the user,
+and any storage bucket that is public. Rank by severity with a one-line fix.</code></pre>
+<p>Then fix one item per prompt and re-test logged out. For the full list, see the <a href="vibe-coding-security-checklist.html">12-point vibe coding security checklist</a>.</p>
+<div class="card" style="margin:2rem 0"><h2>Want the full kit?</h2><p>The <a href="../kit/">Vibe Coder Ship-Safe Kit</a> ($9) has 25 security checks and 30 copy-paste fix prompts for Lovable, Bolt, Cursor and v0 apps. If your Lovable project syncs to GitHub, the free <a href="../github-action/">Repo Roast GitHub Action</a> scores every pull request and flags leaked secrets and open database rules. Treat both as a first pass, not a pentest.</p><p><a class="btn btn-p" href="../kit/">Get the Ship-Safe Kit</a> <a class="btn btn-g" href="../github-action/">Free GitHub Action</a></p></div>` },
+{ slug: 'supabase-rls-checklist', title: 'Supabase RLS Checklist for Vibe Coders: Is Your Data Public?',
+  desc: 'A plain-English Supabase row-level security checklist for apps built with Lovable, Bolt, Cursor or v0: how to tell if your tables are exposed, policy patterns that work, and how to test.',
+  faq: [['What happens if RLS is off in Supabase?', 'Anyone with your project URL and anon key, both of which ship in your frontend, can read, insert, update and delete rows in that table through the Supabase API.'],
+        ['What is a good default RLS policy?', 'For user-owned data: enable RLS, then add select, insert, update and delete policies that check auth.uid() = user_id. For public read-only data, allow select for everyone and nothing else.'],
+        ['How do I test RLS?', 'Call the table with only the anon key and no session (for example from a private window or curl) and confirm you get nothing back. Then log in as a second user and confirm you can\'t see or change the first user\'s rows.']],
+  body: `<p>If your app runs on Supabase, row-level security (RLS) is the line between "my data" and "everyone's data." AI tools often create tables first and policies later, or never. Here's how to check yours in about 10 minutes.</p>
+<h2>1. Find tables with RLS off</h2><p>Run this in the Supabase SQL editor:</p>
+<pre><code>select schemaname, tablename, rowsecurity
+from pg_tables where schemaname = 'public' order by rowsecurity, tablename;</code></pre>
+<p>Any row with <code>rowsecurity = false</code> is readable and writable with your public anon key. Turn it on: <code>alter table public.your_table enable row level security;</code></p>
+<h2>2. Look for policies that allow everything</h2>
+<pre><code>select tablename, policyname, cmd, qual, with_check
+from pg_policies where schemaname = 'public';</code></pre>
+<p>A <code>qual</code> or <code>with_check</code> of <code>true</code> means every user (often including logged-out users) passes. That's fine for a public read-only table, and a leak for anything else.</p>
+<h2>3. Use the owner pattern for user data</h2>
+<pre><code>create policy "own rows" on public.notes
+  for all using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);</code></pre>
+<p>The <code>with check</code> part stops users from inserting rows that claim to belong to someone else.</p>
+<h2>4. Checklist</h2><ul>
+<li>RLS is enabled on every table in <code>public</code>.</li>
+<li>No policy uses <code>true</code> except on deliberately public, read-only data.</li>
+<li>Update and delete policies exist only where users should edit, and they check ownership.</li>
+<li>Roles and admin flags can't be changed by the user (no update policy on a <code>role</code> column the user owns).</li>
+<li>Views and functions don't bypass RLS (<code>security definer</code> functions check the caller).</li>
+<li>Storage buckets have their own policies; RLS on tables doesn't cover files.</li>
+<li>The <code>service_role</code> key appears only in server code or edge function secrets.</li>
+</ul>
+<h2>5. Test it logged out</h2>
+<pre><code>curl "https://YOUR_PROJECT.supabase.co/rest/v1/notes?select=*" \\
+  -H "apikey: YOUR_ANON_KEY"</code></pre>
+<p>Expected result: <code>[]</code> or an error. If you see real rows, that table is public. Run this only against your own project.</p>
+<h2>Prompt for your AI tool</h2>
+<pre><code>Enable RLS on every table in the public schema. For each table, add policies
+so users can only select, insert, update and delete rows where user_id = auth.uid().
+Show me the SQL first and wait for approval. Don't change any app code.</code></pre>
+<div class="card" style="margin:2rem 0"><h2>Check the rest of your app</h2><p>RLS is one of 25 checks in the <a href="../kit/">Vibe Coder Ship-Safe Kit</a> ($9), which also has 30 copy-paste fix prompts. The free <a href="../github-action/">Repo Roast GitHub Action</a> flags open database rules and leaked keys on every pull request. Building on Lovable? See the <a href="lovable-app-security-checklist.html">Lovable app security checklist</a>.</p><p><a class="btn btn-p" href="../kit/">Get the Ship-Safe Kit</a> <a class="btn btn-g" href="../github-action/">Free GitHub Action</a></p></div>` },
 ];
