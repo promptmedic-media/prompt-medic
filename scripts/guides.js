@@ -177,4 +177,47 @@ from pg_policies where schemaname = 'public';</code></pre>
 so users can only select, insert, update and delete rows where user_id = auth.uid().
 Show me the SQL first and wait for approval. Don't change any app code.</code></pre>
 <div class="card" style="margin:2rem 0"><h2>Check the rest of your app</h2><p>RLS is one of 25 checks in the <a href="../kit/">Vibe Coder Ship-Safe Kit</a> ($9), which also has 30 copy-paste fix prompts. The free <a href="../github-action/">Repo Roast GitHub Action</a> flags open database rules and leaked keys on every pull request. Building on Lovable? See the <a href="lovable-app-security-checklist.html">Lovable app security checklist</a>.</p><p><a class="btn btn-p" href="../kit/">Get the Ship-Safe Kit</a> <a class="btn btn-g" href="../github-action/">Free GitHub Action</a></p></div>` },
+{ slug: 'firebase-security-rules-checklist', title: 'Firebase Security Rules Checklist for Vibe Coders: Is Your Firestore Open?',
+  desc: 'A plain-English Firestore and Firebase Storage security rules checklist for apps built with Cursor, Bolt, Lovable, v0 or FlutterFlow: spot test-mode rules, use the owner pattern, and test logged out.',
+  faq: [['Is my Firebase apiKey a secret?', 'No. The Firebase web config, including apiKey, ships in every frontend and is meant to be public. Your security rules are what protect your data, so open rules plus a public config means anyone can reach your database.'],
+        ['What does "allow read, write: if true" mean?', 'Every request passes, including from logged-out strangers. Anyone can read, change or delete every document that rule matches.'],
+        ['How do I test my Firestore rules?', 'Use the Rules Playground in the Firebase console or the Firebase Emulator Suite. Try a read with no signed-in user and a read as a second user, and confirm both are denied for private data.']],
+  body: `<p>Firebase apps are protected by security rules, not by hiding your config. AI tools often start projects in "test mode" or write <code>if true</code> to make an error go away. Here's how to check your rules in about 10 minutes.</p>
+<h2>1. Look for rules that allow everything</h2><p>Open Firestore Database › Rules in the Firebase console and search for these:</p>
+<pre><code>allow read, write: if true;
+allow read, write: if request.time &lt; timestamp.date(...);
+allow read, write: if request.auth != null;</code></pre>
+<p>The first is open to the world. The second is test mode: open to the world until the date passes, then your app breaks. The third lets <em>any</em> signed-in user read and edit <em>every</em> user's data.</p>
+<h2>2. Watch out for the catch-all match</h2><p>Firestore grants access if <strong>any</strong> matching rule allows it. A broad rule like this overrides every careful rule below it:</p>
+<pre><code>match /{document=**} {
+  allow read, write: if true;
+}</code></pre>
+<h2>3. Use the owner pattern for user data</h2>
+<pre><code>match /users/{userId} {
+  allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+}
+match /notes/{noteId} {
+  allow read, update, delete: if request.auth != null &amp;&amp; resource.data.ownerId == request.auth.uid;
+  allow create: if request.auth != null &amp;&amp; request.resource.data.ownerId == request.auth.uid;
+}</code></pre>
+<p>The <code>create</code> check stops users from writing documents that claim to belong to someone else.</p>
+<h2>4. Checklist</h2><ul>
+<li>No <code>if true</code> rules except on deliberately public, read-only collections.</li>
+<li>No test-mode <code>request.time</code> rules left in production.</li>
+<li>No <code>{document=**}</code> catch-all that allows writes.</li>
+<li>Private data checks <code>request.auth.uid</code> against the document owner, not just that someone is signed in.</li>
+<li>Users can't edit their own <code>role</code>, <code>isAdmin</code> or <code>plan</code> fields.</li>
+<li>Cloud Storage has its own rules; Firestore rules don't cover files.</li>
+<li>Realtime Database (if used) has no <code>".read": true</code> or <code>".write": true</code> at the root.</li>
+<li>Admin SDK and service account keys live only in server code or Cloud Functions, since they bypass rules.</li>
+</ul>
+<h2>5. Test it logged out</h2><p>Use the Rules Playground in the console, or try a REST read with no auth token against your own project:</p>
+<pre><code>curl "https://firestore.googleapis.com/v1/projects/YOUR_PROJECT_ID/databases/(default)/documents/notes"</code></pre>
+<p>Expected result: a permission error. If you see real documents, that collection is public. Run this only against your own project.</p>
+<h2>Prompt for your AI tool</h2>
+<pre><code>Rewrite my Firestore and Storage security rules so users can only read and write
+their own documents (ownerId == request.auth.uid). Remove any "if true", test-mode
+or catch-all rules. Show me the full rules file first and wait for approval.
+Don't change any app code.</code></pre>
+<div class="card" style="margin:2rem 0"><h2>Check the rest of your app</h2><p>Open database rules are one of 25 checks in the <a href="../kit/">Vibe Coder Ship-Safe Kit</a> ($9), which also has 30 copy-paste fix prompts. The free <a href="../github-action/">Repo Roast GitHub Action</a> flags open database rules and leaked keys on every pull request. On Supabase instead? See the <a href="supabase-rls-checklist.html">Supabase RLS checklist</a>.</p><p><a class="btn btn-p" href="../kit/">Get the Ship-Safe Kit</a> <a class="btn btn-g" href="../github-action/">Free GitHub Action</a></p></div>` },
 ];
