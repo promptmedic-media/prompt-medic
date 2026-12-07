@@ -220,4 +220,49 @@ their own documents (ownerId == request.auth.uid). Remove any "if true", test-mo
 or catch-all rules. Show me the full rules file first and wait for approval.
 Don't change any app code.</code></pre>
 <div class="card" style="margin:2rem 0"><h2>Check the rest of your app</h2><p>Open database rules are one of 25 checks in the <a href="../kit/">Vibe Coder Ship-Safe Kit</a> ($9), which also has 30 copy-paste fix prompts. The free <a href="../github-action/">Repo Roast GitHub Action</a> flags open database rules and leaked keys on every pull request. On Supabase instead? See the <a href="supabase-rls-checklist.html">Supabase RLS checklist</a>.</p><p><a class="btn btn-p" href="../kit/">Get the Ship-Safe Kit</a> <a class="btn btn-g" href="../github-action/">Free GitHub Action</a></p></div>` },
+{ slug: 'exposed-api-keys-checklist', title: 'Are Your API Keys Exposed? A 10-Minute Leak Check for Vibe-Coded Apps',
+  desc: 'How to tell if your OpenAI, Anthropic, Stripe or Supabase service keys leaked into your frontend or git history, how to fix it with a server route, and why you must rotate the key.',
+  faq: [['Is it safe to put my OpenAI key in a VITE_ or NEXT_PUBLIC_ variable?', 'No. Variables with VITE_, NEXT_PUBLIC_, REACT_APP_ or EXPO_PUBLIC_ prefixes are bundled into the JavaScript every visitor downloads. Anyone can open DevTools and copy the key.'],
+        ['Which keys are fine to expose?', 'Keys designed for the browser: a Stripe publishable key (pk_live_ / pk_test_), the Supabase anon key (when row-level security is on) and the Firebase web config. Secret keys (sk_live_, sk-, sk-ant-, the Supabase service_role key) must stay on the server.'],
+        ['I deleted the key from my code. Am I safe?', 'Not yet. The key is still in your git history and possibly in deployed builds. Rotate it (create a new key and revoke the old one) at the provider, then update your server environment variables.']],
+  body: `<p>AI coding tools love to "just make it work" by pasting an API key straight into frontend code. If a secret key ships to the browser, anyone can copy it and run up your bill or read your customers' data. Here's how to check in about 10 minutes.</p>
+<h2>1. Search your code for secret key patterns</h2><p>Run this in your project folder (it skips node_modules):</p>
+<pre><code>grep -rnE "sk-[A-Za-z0-9_-]{10,}|sk-ant-|sk_live_|rk_live_|service_role|SECRET|PRIVATE_KEY" \\
+  --exclude-dir=node_modules --exclude-dir=.git .</code></pre>
+<p>Any hit inside <code>src/</code>, <code>app/</code>, <code>components/</code> or <code>pages/</code> (anything that runs in the browser) is a problem.</p>
+<h2>2. Check your public env variable prefixes</h2><p>These prefixes mean "put this in the browser bundle": <code>VITE_</code>, <code>NEXT_PUBLIC_</code>, <code>REACT_APP_</code>, <code>EXPO_PUBLIC_</code>, <code>PUBLIC_</code>. A line like <code>VITE_OPENAI_API_KEY=sk-...</code> is a leaked key, even though it lives in <code>.env</code>.</p>
+<h2>3. Check what the live site actually ships</h2><p>Open your deployed site, then DevTools › Sources (or Network › JS files) and search for <code>sk-</code>, <code>sk_live_</code> and <code>service_role</code>. This catches keys that came from build settings rather than your repo.</p>
+<h2>4. Check your git history</h2><pre><code>git log -p --all | grep -nE "sk-[A-Za-z0-9_-]{10,}|sk_live_|service_role" | head</code></pre>
+<p>If a key was ever committed to a public repo, assume it's been scraped. Bots scan GitHub for keys within minutes.</p>
+<h2>5. Fix: move the call to a server route</h2><p>The browser calls <em>your</em> endpoint; only the server holds the key:</p>
+<pre><code>// app/api/chat/route.ts (Next.js) — the key never reaches the browser
+export async function POST(req: Request) {
+  const user = await getUser(req);            // 1. require login
+  if (!user) return new Response('Unauthorized', { status: 401 });
+  if (await overLimit(user.id)) return new Response('Too many requests', { status: 429 }); // 2. rate limit
+  const { message } = await req.json();
+  const r = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: \`Bearer \${process.env.OPENAI_API_KEY}\`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: message }] }),
+  });
+  return new Response(r.body, { status: r.status });
+}</code></pre>
+<p>Without the login check and rate limit, your endpoint is a free AI proxy for anyone with curl. Also set a monthly spend limit in the provider dashboard.</p>
+<h2>6. Rotate every key that leaked</h2><p>Deleting the line doesn't un-leak the key. Create a new key at the provider, put it in your host's server environment variables (not a public-prefixed one), redeploy, then revoke the old key.</p>
+<h2>Checklist</h2><ul>
+<li>No <code>sk-</code>, <code>sk-ant-</code>, <code>sk_live_</code> or <code>service_role</code> strings in browser code or the live bundle.</li>
+<li>No secret keys in <code>VITE_</code> / <code>NEXT_PUBLIC_</code> / <code>REACT_APP_</code> / <code>EXPO_PUBLIC_</code> variables.</li>
+<li><code>.env</code> is in <code>.gitignore</code>, and no key appears in git history.</li>
+<li>AI and payment calls go through a server route that requires login and has a rate limit.</li>
+<li>Spend limits are set at OpenAI / Anthropic / your LLM provider.</li>
+<li>Any key that ever leaked has been rotated and the old one revoked.</li>
+</ul>
+<h2>Prompt for your AI tool</h2>
+<pre><code>Find every place this app uses a secret API key in code that runs in the browser
+(including VITE_/NEXT_PUBLIC_/REACT_APP_ env vars). Move each call to a server
+route that requires a logged-in user and rate-limits per user, reading the key from a
+server-only env var. List every file you change and wait for approval first.
+Don't change the UI.</code></pre>
+<div class="card" style="margin:2rem 0"><h2>Check the rest of your app</h2><p>Leaked keys are one of 25 checks in the <a href="../kit/">Vibe Coder Ship-Safe Kit</a> ($9), which also has 30 copy-paste fix prompts. The free <a href="../github-action/">Repo Roast GitHub Action</a> flags leaked secrets and missing auth checks on every pull request. Using a database too? See the <a href="supabase-rls-checklist.html">Supabase RLS</a> and <a href="firebase-security-rules-checklist.html">Firebase rules</a> checklists.</p><p><a class="btn btn-p" href="../kit/">Get the Ship-Safe Kit</a> <a class="btn btn-g" href="../github-action/">Free GitHub Action</a></p></div>` },
 ];
