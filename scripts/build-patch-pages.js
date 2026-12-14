@@ -13,7 +13,7 @@ const shell = ({ title, desc, canon, body, jsonld }) => `<!doctype html>
 <link rel="stylesheet" href="../assets/style.css">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body><header class="nav"><div class="wrap"><a class="logo" href="../">🩺 Prompt<span>Medic</span></a><nav><a href="../#features">Features</a><a href="../#pricing">Pricing</a><a href="./">Patch notes</a></nav><a class="btn btn-p btn-s" href="${cfg.discordInvite}" rel="noopener">Join Discord</a></div></header>
 <main class="patch"><section><div class="wrap">${body}</div></section></main>
-<footer><div class="wrap"><span>© 2026 Prompt Medic · AI-generated summaries of official patch notes. Always check the official source. Not affiliated with the game publishers.</span><span class="games">${Object.values(GAMES).map(g => `<a href="${g.slug}.html">${g.name}</a>`).join(' · ')}</span></div></footer></body></html>`;
+<footer><div class="wrap"><span>© 2026 Prompt Medic · AI-generated summaries of official patch notes. Always check the official source. Not affiliated with the game publishers. <a href="https://top.gg/bot/1560480862028439552" rel="noopener">Vote on top.gg</a></span><span class="games">${Object.values(GAMES).map(g => `<a href="${g.slug}.html">${g.name}</a>`).join(' · ')}</span></div></footer></body></html>`;
 
 const pages = [];
 for (const [key, g] of Object.entries(GAMES)) {

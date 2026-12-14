@@ -35,7 +35,7 @@ const shell = (title, desc, canon, inner, ld) => `<!doctype html>
 <link rel="stylesheet" href="../assets/style.css">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body><header class="nav"><div class="wrap"><a class="logo" href="../">🩺 Prompt<span>Medic</span></a><nav><a href="../#features">Features</a><a href="./">Guides</a><a href="../patches/">Patch notes</a></nav><a class="btn btn-p btn-s" href="${cfg.discordInvite}" rel="noopener">Add to Discord</a></div></header>
 <main class="patch"><section><div class="wrap">${inner}</div></section></main>
-<footer><div class="wrap"><span>© 2026 Prompt Medic · <a href="./">Guides</a> · <a href="../patches/">Patch notes</a> · <a href="${cfg.discordInvite}">Discord</a></span></div></footer></body></html>`;
+<footer><div class="wrap"><span>© 2026 Prompt Medic · <a href="./">Guides</a> · <a href="../patches/">Patch notes</a> · <a href="${cfg.discordInvite}">Discord</a> · <a href="https://top.gg/bot/1560480862028439552" rel="noopener">Vote on top.gg</a></span></div></footer></body></html>`;
 const guideUrls = [];
 for (const g of GUIDES) {
   const canon = `${B}/guides/${g.slug}.html`; guideUrls.push([canon, g]);

@@ -2,102 +2,151 @@
  "fortnite": {
   "title": "Fortnite update: A New Era Begins Now / Win to Become an Infinite",
   "url": "https://www.fortnite.com/news",
-  "date": "2026-12-06T14:01:39Z",
+  "date": "2026-12-13T04:00:48Z",
   "s": {
-   "headline": "New Continent, Infinite Wins, and First-Person Mode Arrive",
+   "headline": "Fortnite: New Continent, Infinite Wins, Mjolnir & Drake",
    "top_changes": [
     "Explore uncharted Continent",
-    "Win matches to become Infinite and invade ongoing games",
-    "Wield Mjolnir hammer",
-    "Limited-time Battle Royale First-Person mode",
-    "New Drake outfits added"
+    "Win matches to become Infinite and invade with loadout",
+    "Limited-time First-Person Battle Royale mode",
+    "Mjolnir hammer added",
+    "New Drake outfits and Hotline Bling emote"
    ],
    "buffs": [],
    "nerfs": [],
-   "meta_impact": "Victorious players can now carry loadouts into active matches with extra shields, creating momentum-based runs. The new continent and first-person Zero Build mode alter exploration and aiming dynamics. Mjolnir adds a high-impact weapon to the loot pool.",
+   "meta_impact": "The Infinite system lets winners invade ongoing matches with carried loadouts and extra shields, raising stakes for late-game fights. New Continent and Mjolnir introduce fresh exploration and powerful loot options. First-person mode and cosmetics expand variety without altering core balance.",
    "breakdown": [
     {
      "name": "New Continent",
-     "change": "Uncharted area for exploration and new loot"
+     "change": "Uncharted area to explore"
     },
     {
-     "name": "Infinite System",
+     "name": "Infinite",
      "change": "Win to invade matches with same loadout and increased shields"
     },
     {
      "name": "Mjolnir",
-     "change": "Thor's hammer unlocked on the Continent"
+     "change": "Thor hammer weapon unlocked on Continent"
     },
     {
      "name": "First-Person Mode",
-     "change": "Limited-time Zero Build BR played from behind sights"
+     "change": "Limited-time Battle Royale variant"
     },
     {
      "name": "Drake Outfits",
-     "change": "Drizzy, The Boy, and Drake outfits with styles"
+     "change": "Drizzy, The Boy, Drake styles with customization"
+    },
+    {
+     "name": "Hotline Bling Emote",
+     "change": "New emote added"
     }
    ]
   }
  },
  "rivals": {
-  "title": "Marvel Rivals Version 20261203 Patch Notes",
-  "url": "https://store.steampowered.com/news/app/2767030/view/1851095567572007",
-  "date": "2026-12-03T08:22:58.000Z",
+  "title": "Marvel Rivals Version 20261211 Patch Notes - Season 11.5 Begins!",
+  "url": "https://store.steampowered.com/news/app/2767030/view/1851729137113922",
+  "date": "2026-12-10T10:13:42.000Z",
   "s": {
-   "headline": "Marvel Rivals Dec 2026 Patch: New Bundles & Bug Fixes",
+   "headline": "Season 11.5 Launches with Dracula and Winter Events",
    "top_changes": [
-    "New Human Torch Chronal Flare and Star-Lord Game-Lord bundles added",
-    "Pop & Win and Anniversary Festive Throwback events return with old content",
-    "Limited-Time Units claim period extended to Dec 18",
-    "Multiple hero ability and UI bug fixes deployed"
+    "Dracula joins as new Heroic Villain",
+    "Merry Winter Night event with free rewards",
+    "Smart Preset Chat for controller players",
+    "Major graphics and VRAM optimizations",
+    "Numerous hero and map bug fixes"
    ],
    "buffs": [],
    "nerfs": [],
-   "meta_impact": "Patch adds cosmetic bundles and returns events without balance changes. Bug fixes resolve hero ability issues and UI problems for smoother play.",
+   "meta_impact": "Dracula's introduction as a new hero with thrall mechanics will reshape team compositions and strategies. Performance upgrades and wall-climbing tweaks improve accessibility and fluidity across matches. Bug fixes ensure fairer interactions without altering core balance.",
    "breakdown": [
     {
-     "name": "Black Widow",
-     "change": "Fixed Allied Agents Team-Up description typo (now correctly states 3 stacks)"
+     "name": "Dracula",
+     "change": "New hero joins with thrall and feast abilities"
     },
     {
-     "name": "Nightcrawler",
-     "change": "Fixed Tandem Teleport failing to pull teammate at spawn door edge"
+     "name": "Daredevil",
+     "change": "Radar Sense now properly scans and highlights enemies"
     },
     {
-     "name": "Hulk",
-     "change": "Fixed Worldbreaker ultimate leaving Mantis/Adam Warlock unable to move after disconnect"
+     "name": "Jeff & Human Torch",
+     "change": "Fixed client-side anomalies after Jeff ultimate swallow"
     },
     {
-     "name": "Moon Knight",
-     "change": "Fixed Ancient Ankh and Blood Moon Ankhs blocked by summons"
+     "name": "Mister Fantastic",
+     "change": "Brawling Punch damage now consistent with summons"
     },
     {
-     "name": "Deadpool",
-     "change": "Fixed incorrect rarity display for Wacky Waving Wade spray"
+     "name": "Luna Snow",
+     "change": "Fixed phantom bonus health display after defeat"
     },
     {
-     "name": "UI",
-     "change": "Fixed Simple UI Team interface missing panels after relog"
+     "name": "Cloak & Dagger",
+     "change": "Oblivion Shroud no longer applies unintended 0.5s silence"
     },
     {
-     "name": "Gambit",
-     "change": "Fixed display error for certain emojis in Quick Chat"
+     "name": "Jeff & Venom",
+     "change": "Guardian of the Deep now respects enemy barriers"
     },
     {
-     "name": "Lady Loki",
-     "change": "Fixed Envious Emerald costume playing wrong breathing sounds"
+     "name": "Wall-climbing heroes",
+     "change": "Smoother transitions and optimized wall angles"
     },
     {
-     "name": "Adam Warlock",
-     "change": "Fixed glove animation desync during emotes"
+     "name": "Spider-Man & Venom",
+     "change": "New 'Run on Walls by Default' setting added"
     },
     {
-     "name": "Dagger",
-     "change": "Fixed missing tooth texture on Malachite Mist/Garnet Gleam chromas"
+     "name": "Human Torch",
+     "change": "Primary attack firing origin aligned with reticle"
     },
     {
-     "name": "Doctor Strange",
-     "change": "Fixed cape clipping on Avengers: Infinity War costume"
+     "name": "K'un-Lun map",
+     "change": "Fixed spawn point selection issue after defeat"
+    },
+    {
+     "name": "Blood Hunt mode",
+     "change": "Guards now correctly have Unstoppable effect"
+    },
+    {
+     "name": "All platforms",
+     "change": "Upgraded VFX with frame interpolation and lower VRAM use"
+    },
+    {
+     "name": "PC",
+     "change": "Optimized shader precompilation and memory reclamation"
+    }
+   ]
+  }
+ },
+ "apex": {
+  "title": "Apex Legends: Latest Update 12/10/2026",
+  "url": "https://store.steampowered.com/news/app/1172470/view/1851729137116747",
+  "date": "2026-12-11T00:55:30.000Z",
+  "s": {
+   "headline": "Apex Legends Update: Crypto EMP Nerf & Bug Fixes",
+   "top_changes": [
+    "Crypto’s EMP reduced full shield damage to 50",
+    "Fixed incorrect entry costs in Diamond Goliath Matches Summary tab",
+    "Fixed invulnerability exploit allowing attacks after respawn on Winter Express train"
+   ],
+   "buffs": [],
+   "nerfs": [
+    "Crypto: EMP full shield damage reduced to 50"
+   ],
+   "meta_impact": "Crypto becomes less effective at breaking shields, potentially reducing his pick rate in ranked play. Bug fixes eliminate exploits and display errors, improving fairness in specific modes. Overall meta shift is minor but favors balanced team strategies without exploit reliance.",
+   "breakdown": [
+    {
+     "name": "Crypto",
+     "change": "EMP reduced full shield damage to 50"
+    },
+    {
+     "name": "Diamond Goliath Matches",
+     "change": "Fixed incorrect entry costs in Summary > Experience tab"
+    },
+    {
+     "name": "Winter Express",
+     "change": "Fixed players attacking while temporarily invulnerable after respawning on train"
     }
    ]
   }
@@ -107,11 +156,11 @@
   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11",
   "date": "2026-12-01T14:00:00.000Z",
   "s": {
-   "headline": "VALORANT 13.11: Warden Buff, Anti-Cheat Push",
+   "headline": "Valorant 13.11: Warden buff, anti-cheat push",
    "top_changes": [
-    "Warden fire rate up to 7/s and wall pen to High",
-    "Ascendant+ must enable TPM/Secureboot on PC Dec 11",
-    "Removed 'hush' voice lines for new Agent Hush clarity",
+    "Warden fire rate up to 7 rps and wall pen to High",
+    "Ascendant+ must enable TPM/Secure Boot Dec 11",
+    "Removed 'hush' VO lines to avoid Hush confusion",
     "Multiple Hush and other agent bug fixes"
    ],
    "buffs": [
@@ -119,200 +168,137 @@
     "Warden: Wall penetration increased from Medium to High"
    ],
    "nerfs": [],
-   "meta_impact": "Warden gains flexibility in common fight ranges and stronger penetration, positioning it better versus Vandal and Phantom without overtuning. Security requirements target cheaters to protect high-rank integrity. Hush bug fixes improve overall agent reliability.",
+   "meta_impact": "Warden gains flexibility in common fight ranges and stronger identity as a heavy rifle, making it more competitive with Vandal and Phantom. Security requirements aim to reduce cheating at high ranks. Minor VO and bug fixes improve clarity around new agent Hush.",
    "breakdown": [
     {
      "name": "Warden",
-     "change": "Fire rate increased from 6.5 to 7 rounds per second"
-    },
-    {
-     "name": "Warden",
-     "change": "Wall penetration increased from Medium to High"
+     "change": "Fire rate increased from 6.5 to 7 rps; wall penetration Medium to High"
     },
     {
      "name": "Agents",
-     "change": "Removed 'hush' voice lines to avoid clarity issues with Hush"
+     "change": "Removed some 'hush' voice lines to prevent confusion with new agent Hush"
     },
     {
      "name": "Hush",
-     "change": "Fixed inconsistent Telekinesis range for weapons/Spike"
+     "change": "Fixed inconsistent Telekinesis range, duplicate Flashbulb models, and Suspension assist timing"
     },
     {
      "name": "Hush",
-     "change": "Fixed duplicate Flashbulb models on equip/use"
-    },
-    {
-     "name": "Hush",
-     "change": "Fixed Suspension assist duration ending early"
-    },
-    {
-     "name": "Hush",
-     "change": "Fixed passive animation skip with Telekinesis on doors"
-    },
-    {
-     "name": "Hush",
-     "change": "Fixed levitated items after Suspension with certain interactions"
+     "change": "Fixed levitating items after Suspension, hand jitter, and passive animation skips"
     },
     {
      "name": "Yoru",
-     "change": "Fixed Fakeout blocking allied projectiles"
+     "change": "Fakeout no longer blocks allied projectiles at cast location"
     },
     {
      "name": "Raze",
-     "change": "Fixed inaudible Blast Pack sound on Sunset B Site"
+     "change": "Fixed inaudible Blast Pack sound on Sunset B Site defender barrier"
     },
     {
      "name": "UI/HUD",
-     "change": "Fixed obscured targeting indicators for multiple abilities"
+     "change": "Fixed obscured targeting indicators for multiple abilities including Clove, Omen, Tejo"
     },
     {
-     "name": "Competitive",
-     "change": "TPM/Secureboot required for Ascendant+ on PC"
-    }
-   ]
-  }
- },
- "apex": {
-  "title": "Apex Legends: Latest Update 11/25/2026",
-  "url": "https://store.steampowered.com/news/app/1172470/view/1850460852982409",
-  "date": "2026-11-25T18:02:15.000Z",
-  "s": {
-   "headline": "E-District Night Visibility Fixes & Crypto Drone Buff",
-   "top_changes": [
-    "E-District Night returns with visibility improvements",
-    "Crypto drone deploy time reduced from 2.2s to 1.3s",
-    "Crypto drone battery drains only when piloted",
-    "Multiple bug fixes including lobby prompts and health bars"
-   ],
-   "buffs": [
-    "Crypto: Drone deploy time reduced to 1.3 seconds",
-    "Crypto: Drone battery only drains while piloted"
-   ],
-   "nerfs": [],
-   "meta_impact": "Improved visibility on E-District Night enhances gameplay fairness and consistency. Crypto becomes more accessible with faster drone deployment. Overall, supports better map balance and legend viability without major shifts.",
-   "breakdown": [
-    {
-     "name": "E-District Night",
-     "change": "Increased base exposure and ambient brightness"
+     "name": "UI/HUD",
+     "change": "Fixed capitalization inconsistencies and Raze Blast Pack grammar error"
     },
     {
-     "name": "E-District Night",
-     "change": "Rebalanced color correction for neutral render"
-    },
-    {
-     "name": "E-District Night",
-     "change": "Decreased fog density by 20%"
-    },
-    {
-     "name": "E-District Night",
-     "change": "Decreased fog brightness by 40%"
-    },
-    {
-     "name": "E-District Night",
-     "change": "Doubled fog draw distance"
-    },
-    {
-     "name": "Crypto",
-     "change": "Drone deploy time reduced to 1.3 seconds"
-    },
-    {
-     "name": "Crypto",
-     "change": "Drone drains battery only when piloted"
+     "name": "Hush",
+     "change": "Improved Xbox Series X|S performance during Suspension visual effects"
     }
    ]
   }
  },
  "lol": {
-  "title": "League of Legends Patch 26.23 Notes",
-  "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
-  "date": "2026-11-17T19:00:00.000Z",
+  "title": "League of Legends Patch 26.24 Notes",
+  "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes",
+  "date": "2026-12-08T19:00:00.000Z",
   "s": {
-   "headline": "Patch 26.23: Team Voice Tests, Winter Map, Champion Balance",
+   "headline": "Patch 26.24: Vayne buffs, Briar/Kai'Sa nerfs, ARAM augments",
    "top_changes": [
-    "Team Voice Chat enabled for testing in NA and OCE",
-    "Winter Map returns with legacy skins available",
-    "Buffs to pro-prison champions like Ezreal, Azir, Gnar",
-    "ARAM Mayhem adds 4 new headliners and turret plating",
-    "Arena receives targeted champion and item adjustments"
+    "Vayne Q bonus damage increased",
+    "Briar Q/E damage reduced",
+    "Kai'Sa Q damage lowered",
+    "Akshan on-hit synergies buffed",
+    "Iceborn Gauntlet haste increased"
    ],
    "buffs": [
-    "Annie: Tibbers health, aura damage, and AD increased",
-    "Azir: Base attack range to 550, W on-hit ratio to 67%",
-    "Bard: Q damage and AP ratio increased",
-    "Ezreal: W and R bonus AD/AP ratios buffed",
-    "Galio: W shield % max HP increased",
-    "Gnar: Q AD ratios improved for mini and mega",
-    "K'Sante: W mana cost flat, base damage up",
-    "Mel: Q bolt damage and W shield/retaliation buffed"
+    "Akshan: E damage and on-hit effects increased, R applies on-hit",
+    "Ivern: Q AP ratio up, W/E adjusted for AP builds",
+    "Kennen: E duration/buff improved, R damage up",
+    "Neeko: Attack speed ratio up, W gains AD ratio, E root longer",
+    "Nocturne: AD/armor/MR growth increased",
+    "Rumble: R AP ratio improved",
+    "Ryze: Q/E AP ratios increased",
+    "Vayne: Q bonus damage increased"
    ],
    "nerfs": [
-    "LeBlanc: Q AP ratio reduced to 35%",
-    "Master Yi: Q AD ratios lowered, max single target down",
-    "Syndra: E mana cost to 60, cooldown increased early",
-    "Braum: Passive stun duration reduced in Arena",
-    "Cho'Gath: R health per stack lowered in Arena"
+    "Briar: Q bonus AD ratio down, E wall/max damage reduced",
+    "Darius: Passive bleed AD scaling lowered",
+    "Ekko: Mana growth and health regen reduced",
+    "Kai'Sa: Q damage and AP ratios lowered",
+    "Leona: Base armor reduced",
+    "Shaco: Passive bonus damage down, W AP ratios reduced",
+    "Wukong: W clone damage down, R cooldown increased",
+    "Xayah: AD growth reduced"
    ],
-   "meta_impact": "Buffs target champions strong in pro but weak elsewhere, potentially broadening viable picks outside high-level play. Team Voice and Winter Map add social and seasonal flavor without direct power shifts. Arena and ARAM tweaks refine specific modes while core SR sees modest tank and artillery support.",
+   "meta_impact": "Vayne and AP-focused champions like Ivern gain viability while sustained damage carries like Kai'Sa and Briar see power cuts. Tank supports like Leona lose durability, and ARAM augments shift toward balanced options. Overall, this promotes build diversity and tempers dominant solo queue picks heading into season end.",
    "breakdown": [
     {
-     "name": "Annie",
-     "change": "Tibbers health now scales with bonus HP, aura/AD up"
+     "name": "Akshan E",
+     "change": "Damage up to 12/21/30/39/48, on-hit to 30%"
     },
     {
-     "name": "Azir",
-     "change": "Attack range +25, W on-hit ratio to 67%"
+     "name": "Akshan R",
+     "change": "Bullets now apply on-hit at 30% damage"
     },
     {
-     "name": "Bard",
-     "change": "Q base damage and AP ratio increased"
+     "name": "Briar Q",
+     "change": "Bonus AD ratio reduced to +60%"
     },
     {
-     "name": "Ezreal",
-     "change": "W and R bonus AD/AP ratios raised"
+     "name": "Briar E",
+     "change": "Wall and max damage reduced"
     },
     {
-     "name": "Galio",
-     "change": "W shield % max HP significantly increased"
+     "name": "Darius Passive",
+     "change": "Bleed AD scaling to +25%/125%"
     },
     {
-     "name": "Gnar",
-     "change": "Q AD ratios buffed for both forms"
+     "name": "Ekko Base",
+     "change": "Mana growth to 60, health regen to 8"
     },
     {
-     "name": "K'Sante",
-     "change": "W mana flat at 45, damage increased"
+     "name": "Ivern Q",
+     "change": "AP ratio to 80%"
     },
     {
-     "name": "LeBlanc",
-     "change": "Q AP ratio reduced to 35%"
+     "name": "Kai'Sa Q",
+     "change": "Damage and AP ratios reduced"
     },
     {
-     "name": "Master Yi",
-     "change": "Q AD ratios lowered, crit max damage down"
+     "name": "Kennen E",
+     "change": "Duration to 5s, AS buff increased"
     },
     {
-     "name": "Mel",
-     "change": "Q subsequent/max damage and W values up"
+     "name": "Leona Base",
+     "change": "Armor reduced to 38"
     },
     {
-     "name": "Syndra",
-     "change": "E mana cost 60, cooldown longer early"
+     "name": "Shaco Passive/W",
+     "change": "Bonus damage down, W AP ratios lowered"
     },
     {
-     "name": "Vi",
-     "change": "E damage increased"
+     "name": "Vayne Q",
+     "change": "Bonus damage to 85/95/105/115/125% AD"
     },
     {
-     "name": "Voltaic Cyclosword",
-     "change": "Firmament bonus damage reduced"
+     "name": "Wukong W/R",
+     "change": "Clone damage down, R cooldown increased"
     },
     {
-     "name": "ARAM Mayhem",
-     "change": "New headliners, turret plating added"
-    },
-    {
-     "name": "Arena",
-     "change": "Multiple champion/item tweaks, global AH reduced"
+     "name": "Iceborn Gauntlet",
+     "change": "Ability haste increased to 20"
     }
    ]
   }
