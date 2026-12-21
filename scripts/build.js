@@ -45,7 +45,7 @@ for (const g of GUIDES) {
   const more = `<h2>More guides</h2><ul>${GUIDES.filter(o => o !== g).map(o => `<li><a href="${o.slug}.html">${esc(o.title)}</a></li>`).join('')}</ul>`;
   write(`guides/${g.slug}.html`, shell(g.title, g.desc, canon, `<p class="bc"><a href="../">Home</a> › <a href="./">Guides</a></p><h1>${esc(g.title)}</h1>${g.body}${faqHtml}${more}`, ld));
 }
-write('guides/index.html', shell('Prompt Engineering and Patch Notes Guides', 'Free guides on fixing AI prompts, vibe coding with Cursor, Lovable and Bolt, and getting game patch notes in Discord.', `${B}/guides/`,
+write('guides/index.html', shell('Prompt Engineering and Patch Notes Guides', 'Free guides on fixing AI prompts, securing vibe-coded apps built with Cursor, Lovable, Bolt, Replit and v0, and getting game patch notes in Discord.', `${B}/guides/`,
   `<p class="bc"><a href="../">Home</a> › Guides</p><h1>Guides</h1><div class="grid g2">${GUIDES.map(g => `<a class="card" style="text-decoration:none;color:inherit" href="${g.slug}.html"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></a>`).join('')}</div>`));
 const today = new Date().toISOString().slice(0, 10);
 const ROAST = require('./roast-pages')({ B, shell, esc, write, invite: cfg.discordInvite });
