@@ -367,4 +367,47 @@ export async function POST(req: Request) {
 4) Whether webhook handling is idempotent on event.id and handles subscription deletion
 Wait for my approval, then fix one item per step and tell me how to test with stripe trigger.</code></pre>
 <div class="card" style="margin:2rem 0"><h2>Check the rest of your app</h2><p>These checks are part of the 25-point <a href="../kit/">Vibe Coder Ship-Safe Kit</a> ($9), which includes 30 copy-paste fix prompts. Add the free <a href="../github-action/">Repo Roast GitHub Action</a> to catch leaked Stripe keys and missing auth checks on every PR. Also see the <a href="supabase-rls-checklist.html">Supabase RLS checklist</a>, <a href="v0-app-security-checklist.html">v0 checklist</a>, <a href="replit-app-security-checklist.html">Replit checklist</a> and <a href="exposed-api-keys-checklist.html">API key leak check</a>.</p><p><a class="btn btn-p" href="../kit/">Get the Ship-Safe Kit</a> <a class="btn btn-g" href="../github-action/">Free GitHub Action</a></p></div>` }
+
+,{ slug: 'agents-md-claude-md-guide', title: 'How to Write AGENTS.md and CLAUDE.md Rules Coding Agents Actually Follow',
+  desc: 'A practical guide to project instruction files for Claude Code, Cursor, Codex and other coding agents: what belongs in AGENTS.md or CLAUDE.md, what to leave out, and a copy-paste starter template.',
+  faq: [['What is the difference between AGENTS.md and CLAUDE.md?', 'Both are plain Markdown files of standing instructions for a coding agent. CLAUDE.md is the project memory file Claude Code loads. AGENTS.md is a shared filename several coding agents look for. If you use more than one tool, keep one source of truth and point the other file at it, or keep the two files in sync.'],
+        ['How long should AGENTS.md or CLAUDE.md be?', 'Short enough that every line is a rule the agent can follow. A page of commands, boundaries and conventions beats a long essay. Move background docs elsewhere and link to them.'],
+        ['Should I put API keys in CLAUDE.md?', 'No. These files are usually committed to the repo and loaded into the model context. Keep secrets in environment variables or a secret manager, and say in the rules file where config lives without pasting the secret.']],
+  body: `<p>Coding agents forget the rules you only said once in chat. A project instruction file, usually <code>AGENTS.md</code> or <code>CLAUDE.md</code> at the repo root, is the standing brief they reread. If that file is vague, the agent improvises. If it is specific, you spend less time undoing surprise refactors.</p>
+<h2>1. Say which files the agent may change</h2><p>Name the folders that are in play and the ones that are off limits. <strong>Example:</strong> "Edit <code>src/</code> and <code>tests/</code> only. Do not touch <code>migrations/</code>, generated files, or lockfiles unless asked."</p>
+<h2>2. Put the commands that prove a change</h2><p>Agents guess at "make sure it works." Give the exact checks. <strong>Example:</strong> "Before you say done, run <code>npm test</code> and <code>npm run lint</code>. If either fails, fix it or report the failure. Do not skip tests."</p>
+<h2>3. Record the stack and versions</h2><p>Without versions, agents mix old and new APIs. Write the framework, router style, and major versions: "Next.js 15 App Router, React 19, Tailwind v4, Supabase JS v2." Point at <code>package.json</code> as the source of truth if versions change often.</p>
+<h2>4. Prefer a small diff</h2><p>Add one line that stops drive-by rewrites: "Make the smallest change that solves the request. Do not rename files, reformat unrelated code, or upgrade packages."</p>
+<h2>5. Ask for a plan on risky work</h2><p>For anything that touches auth, payments, or more than a couple of files: "List the files you will change and what changes in each, then wait for approval."</p>
+<h2>6. Write conventions as do-this, not vibes</h2><p>"Keep it clean" is not a convention. "Use named exports. Put server-only code in <code>src/server/</code>. Return errors as <code>{ error: string }</code>." is.</p>
+<h2>7. Leave secrets and long docs out</h2><p>Do not paste API keys, tokens, or customer data. Do not paste the whole README. Link to deeper docs instead, so the rules file stays short enough to follow.</p>
+<h2>8. Update the file when a rule keeps getting broken</h2><p>If you correct the same mistake twice in chat, add that correction to the rules file. The file should collect decisions, not aspirations.</p>
+<h2>Starter template</h2>
+<pre><code># Project rules
+
+## Stack
+- Next.js 15 App Router, TypeScript, Tailwind v4
+- package.json is the source of truth for versions
+
+## Commands
+- Install: npm install
+- Test: npm test
+- Lint: npm run lint
+- Done = tests and lint pass
+
+## Boundaries
+- Edit src/ and tests/ only unless asked
+- Do not touch migrations/, generated files, or lockfiles
+- Smallest diff. No renames, unrelated refactors, or dependency upgrades
+
+## Before risky changes
+- If the change touches auth, payments, or more than 2 files: list the plan and wait
+
+## Conventions
+- Named exports
+- Server-only code stays in src/server/
+- Never commit secrets
+</code></pre>
+${cta}
+<p>Related: <a href="cursor-prompting-tips.html">vibe coding prompts that work</a> and the <a href="prompt-debugging-checklist.html">prompt debugging checklist</a>.</p>` }
 ];
